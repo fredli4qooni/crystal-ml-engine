@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-30T03:40:06.345542+00:00",
+  "opset": 15,
+  "tolerance": 1e-05,
+  "models": {
+    "logistic_regression": {
+      "onnx_file": "logistic_regression.onnx",
+      "onnx_size_bytes": 762,
+      "test_rows_checked": 4500,
+      "max_abs_diff": 1.1920928955078125e-07,
+      "passed_parity": true
+    },
+    "lightgbm": {
+      "onnx_file": "lightgbm.onnx",
+      "onnx_size_bytes": 1149577,
+      "test_rows_checked": 4500,
+      "max_abs_diff": 1.5286166490935393e-07,
+      "passed_parity": true
+    },
+    "mlp_deep_learning": {
+      "onnx_file": "mlp_deep_learning.onnx",
+      "onnx_size_bytes": 66899,
+      "test_rows_checked": 4500,
+      "max_abs_diff": 1.1920928955078125e-07,
+      "passed_parity": true
+    }
+  }
+}

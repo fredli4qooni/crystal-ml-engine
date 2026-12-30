@@ -1,0 +1,38 @@
+[project]
+name = "crystal-ml"
+version = "0.1.0"
+description = "CRYSTAL.AI ML Compute Engine (Training, ONNX Export, gRPC Inference, Fairness, Drift)"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "lightgbm>=4.5",
+    "torch>=2.5",
+    "onnx>=1.16",
+    "onnxruntime>=1.19",
+    "skl2onnx>=1.17",
+    "onnxmltools>=1.12",
+    "joblib>=1.4",
+    "grpcio>=1.68",
+    "grpcio-tools>=1.68",
+    "protobuf>=5.28",
+    "openpyxl>=3.1",
+    "xlrd>=2.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crystal_ml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
