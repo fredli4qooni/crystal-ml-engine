@@ -1,0 +1,229 @@
+{
+  "model_version": "mlp-v1.0.0",
+  "overall_recall": 0.717871,
+  "max_equal_opportunity_gap": 0.122956,
+  "max_subgroup_recall_drop": 0.030457,
+  "fairness_gate_passed": true,
+  "gate_reason_id": "Lulus Fairness Gate: selisih Equal Opportunity maksimum 0.1230 (batas 0.15) dan penurunan recall subkelompok maksimum 0.0305 (batas 0.05).",
+  "group_metrics": [
+    {
+      "attribute": "SEX",
+      "group_label": "Laki-laki",
+      "sample_count": 1766,
+      "positive_label_rate": 0.253681,
+      "selection_rate": 0.447905,
+      "true_positive_rate": 0.727679,
+      "false_positive_rate": 0.352807,
+      "equal_opportunity_gap": 0.0,
+      "meets_threshold": true
+    },
+    {
+      "attribute": "SEX",
+      "group_label": "Perempuan",
+      "sample_count": 2734,
+      "positive_label_rate": 0.200439,
+      "selection_rate": 0.375274,
+      "true_positive_rate": 0.709854,
+      "false_positive_rate": 0.2914,
+      "equal_opportunity_gap": 0.017825,
+      "meets_threshold": true
+    },
+    {
+      "attribute": "EDUCATION",
+      "group_label": "Pascasarjana",
+      "sample_count": 1580,
+      "positive_label_rate": 0.202532,
+      "selection_rate": 0.359494,
+      "true_positive_rate": 0.665625,
+      "false_positive_rate": 0.281746,
+      "equal_opportunity_gap": 0.112153,
+      "meets_threshold": true
+    },
+    {
+      "attribute": "EDUCATION",
+      "group_label": "Sarjana",
+      "sample_count": 2086,
+      "positive_label_rate": 0.228667,
+      "selection_rate": 0.439118,
+      "true_positive_rate": 0.777778,
+      "false_positive_rate": 0.33872,
+      "equal_opportunity_gap": 0.0,
+      "meets_threshold": true
+    },
+    {
+      "attribute": "EDUCATION",
+      "group_label": "SMA",
+      "sample_count": 766,
+      "positive_label_rate": 0.25718,
+      "selection_rate": 0.430809,
+      "true_positive_rate": 0.654822,
+      "false_positive_rate": 0.353251,
+      "equal_opportunity_gap": 0.122956,
+      "meets_threshold": true
+    },
+    {
+      "attribute": "EDUCATION",
+      "group_label": "Lainnya",
+      "sample_count": 68,
+      "positive_label_rate": 0.029412,
+      "selection_rate": 0.044118,
+      "true_positive_rate": 1.0,
+      "false_positive_rate": 0.015152,
+      "equal_opportunity_gap": 0.0,
+      "meets_threshold": true
+    },
+    {
+      "attribute": "MARRIAGE",
+      "group_label": "Menikah",
+      "sample_count": 2063,
+      "positive_label_rate": 0.241396,
+      "selection_rate": 0.426079,
+      "true_positive_rate": 0.722892,
+      "false_positive_rate": 0.331629,
+      "equal_opportunity_gap": 0.0,
+      "meets_threshold": true
+    },
+    {
+      "attribute": "MARRIAGE",
+      "group_label": "Lajang",
+      "sample_count": 2383,
+      "positive_label_rate": 0.205204,
+      "selection_rate": 0.381872,
+      "true_positive_rate": 0.711656,
+      "false_positive_rate": 0.296727,
+      "equal_opportunity_gap": 0.011236,
+      "meets_threshold": true
+    },
+    {
+      "attribute": "MARRIAGE",
+      "group_label": "Lainnya",
+      "sample_count": 54,
+      "positive_label_rate": 0.166667,
+      "selection_rate": 0.518519,
+      "true_positive_rate": 0.777778,
+      "false_positive_rate": 0.466667,
+      "equal_opportunity_gap": 0.0,
+      "meets_threshold": true
+    },
+    {
+      "attribute": "AGE_GROUP",
+      "group_label": "< 30 Tahun",
+      "sample_count": 1414,
+      "positive_label_rate": 0.222065,
+      "selection_rate": 0.412306,
+      "true_positive_rate": 0.745223,
+      "false_positive_rate": 0.317273,
+      "equal_opportunity_gap": 0.012509,
+      "meets_threshold": true
+    },
+    {
+      "attribute": "AGE_GROUP",
+      "group_label": "30-45 Tahun",
+      "sample_count": 2354,
+      "positive_label_rate": 0.207307,
+      "selection_rate": 0.385302,
+      "true_positive_rate": 0.684426,
+      "false_positive_rate": 0.307074,
+      "equal_opportunity_gap": 0.073306,
+      "meets_threshold": true
+    },
+    {
+      "attribute": "AGE_GROUP",
+      "group_label": "> 45 Tahun",
+      "sample_count": 732,
+      "positive_label_rate": 0.265027,
+      "selection_rate": 0.446721,
+      "true_positive_rate": 0.757732,
+      "false_positive_rate": 0.334572,
+      "equal_opportunity_gap": 0.0,
+      "meets_threshold": true
+    }
+  ],
+  "proxy_correlations": [
+    {
+      "sensitive_attribute": "EDUCATION",
+      "feature_name": "LIMIT_BAL",
+      "feature_label_id": "Limit Kredit",
+      "correlation": -0.253449,
+      "risk_level": "MEDIUM"
+    },
+    {
+      "sensitive_attribute": "EDUCATION",
+      "feature_name": "UTIL_RATIO_1",
+      "feature_label_id": "Rasio Utilisasi Kredit Terbaru",
+      "correlation": 0.175826,
+      "risk_level": "MEDIUM"
+    },
+    {
+      "sensitive_attribute": "EDUCATION",
+      "feature_name": "UTIL_RATIO_MEAN_6M",
+      "feature_label_id": "Rata-rata Rasio Utilisasi 6 Bulan",
+      "correlation": 0.161123,
+      "risk_level": "MEDIUM"
+    },
+    {
+      "sensitive_attribute": "EDUCATION",
+      "feature_name": "PAY_TO_BILL_RATIO_6M",
+      "feature_label_id": "Rasio Total Bayar terhadap Tagihan 6 Bulan",
+      "correlation": -0.12233,
+      "risk_level": "LOW"
+    },
+    {
+      "sensitive_attribute": "AGE",
+      "feature_name": "LIMIT_BAL",
+      "feature_label_id": "Limit Kredit",
+      "correlation": 0.119206,
+      "risk_level": "LOW"
+    },
+    {
+      "sensitive_attribute": "EDUCATION",
+      "feature_name": "PAY_DELAY_MEAN",
+      "feature_label_id": "Rata-rata Keterlambatan 6 Bulan",
+      "correlation": 0.115388,
+      "risk_level": "LOW"
+    },
+    {
+      "sensitive_attribute": "EDUCATION",
+      "feature_name": "PAY_2",
+      "feature_label_id": "Status Bayar Bulan ke-2",
+      "correlation": 0.112869,
+      "risk_level": "LOW"
+    },
+    {
+      "sensitive_attribute": "EDUCATION",
+      "feature_name": "PAY_0",
+      "feature_label_id": "Status Bayar Bulan ke-1 (Terbaru)",
+      "correlation": 0.101168,
+      "risk_level": "LOW"
+    },
+    {
+      "sensitive_attribute": "EDUCATION",
+      "feature_name": "BILL_GROWTH_RATIO",
+      "feature_label_id": "Rasio Pertumbuhan Tagihan terhadap Limit",
+      "correlation": 0.097254,
+      "risk_level": "LOW"
+    },
+    {
+      "sensitive_attribute": "SEX",
+      "feature_name": "UTIL_RATIO_1",
+      "feature_label_id": "Rasio Utilisasi Kredit Terbaru",
+      "correlation": -0.096692,
+      "risk_level": "LOW"
+    },
+    {
+      "sensitive_attribute": "EDUCATION",
+      "feature_name": "PAY_TO_BILL_RATIO_1",
+      "feature_label_id": "Rasio Bayar terhadap Tagihan Terbaru",
+      "correlation": -0.086865,
+      "risk_level": "LOW"
+    },
+    {
+      "sensitive_attribute": "SEX",
+      "feature_name": "UTIL_RATIO_MEAN_6M",
+      "feature_label_id": "Rata-rata Rasio Utilisasi 6 Bulan",
+      "correlation": -0.082666,
+      "risk_level": "LOW"
+    }
+  ],
+  "evaluated_at": "2026-12-30T04:05:14.711544+00:00"
+}
