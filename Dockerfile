@@ -8,8 +8,9 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy
 
 COPY pyproject.toml uv.lock ./
-COPY src ./src
+RUN uv sync --frozen --no-dev --no-install-project
 
+COPY src ./src
 RUN uv sync --frozen --no-dev --no-editable
 
 # Stage 2: non-root runtime image
@@ -20,6 +21,7 @@ RUN groupadd --gid 1000 crystal && \
 
 WORKDIR /app
 ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONPATH="/app/src" \
     PYTHONUNBUFFERED=1 \
     GRPC_PORT=50051
 

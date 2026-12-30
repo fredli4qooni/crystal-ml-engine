@@ -20,6 +20,22 @@ from crystal_ml.pipeline.features import transform_to_float32
 from crystal_ml.pipeline.train import DEFAULT_MODELS_DIR, DEFAULT_REPORTS_DIR
 
 
+def _portable_basename(raw_path: str) -> str:
+    return raw_path.replace("\\", "/").rsplit("/", 1)[-1]
+
+
+def _resolve_model_file(models_dir: Path, entry: dict[str, Any]) -> Path:
+    raw = str(entry.get("onnx_path", ""))
+    onnx_file = str(entry.get("onnx", {}).get("onnx_file", "") or _portable_basename(raw))
+    candidates = [models_dir / onnx_file] if onnx_file else []
+    if raw:
+        candidates.append(Path(raw))
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return candidates[0] if candidates else models_dir / raw
+
+
 def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(path.suffix + ".tmp")
@@ -127,14 +143,13 @@ class ModelManager:
                     role = info["role"]
                     tm = info["test_metrics"]
                     onnx_file = info["onnx"]["onnx_file"]
-                    onnx_path = str((self.models_dir / onnx_file).resolve())
                     models_map[version] = {
                         "model_version": version,
                         "model_key": key,
                         "model_name": info["model_name"],
                         "architecture": info["architecture"],
                         "role": role,
-                        "onnx_path": onnx_path,
+                        "onnx_path": onnx_file,
                         "approve_threshold": float(tm["approve_threshold"]),
                         "reject_threshold": float(tm["reject_threshold"]),
                         "test_metrics": tm,
@@ -161,14 +176,9 @@ class ModelManager:
 
             # Pre-warm ONNX sessions for all registered models whose files exist
             for version, entry in self._registry["models"].items():
-                path = Path(entry["onnx_path"])
-                if not path.exists():
-                    # Fallback relative to models_dir by basename
-                    candidate = self.models_dir / path.name
-                    if candidate.exists():
-                        path = candidate
-                        entry["onnx_path"] = str(path.resolve())
+                path = _resolve_model_file(self.models_dir, entry)
                 if path.exists():
+                    entry["onnx_path"] = path.name if path.parent.resolve() == self.models_dir.resolve() else str(path.resolve())
                     self._sessions[version] = create_onnx_session(path)
 
     def get_health_info(self) -> dict[str, Any]:
@@ -214,7 +224,7 @@ class ModelManager:
                 entry = self._registry["models"].get(version)
                 if not entry:
                     raise KeyError(f"Versi model tidak ditemukan: {version}")
-                onnx_path = Path(entry["onnx_path"])
+                onnx_path = _resolve_model_file(self.models_dir, entry)
                 if not onnx_path.exists():
                     raise FileNotFoundError(f"Berkas ONNX tidak ditemukan: {onnx_path}")
                 self._sessions[version] = create_onnx_session(onnx_path)

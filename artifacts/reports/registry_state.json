@@ -12,7 +12,7 @@
       "model_name": "Logistic Regression (Baseline)",
       "architecture": "logistic_regression",
       "role": "baseline",
-      "onnx_path": "C:\\Users\\fredl\\PROJECTS\\bisa-ai\\masterclass-bnsp-ai-engineer\\portfolio-crystal-ai\\crystal-ml-engine\\artifacts\\models\\logistic_regression.onnx",
+      "onnx_path": "logistic_regression.onnx",
       "approve_threshold": 0.19,
       "reject_threshold": 0.37,
       "test_metrics": {
@@ -65,7 +65,7 @@
       "model_name": "LightGBM Gradient Boosting",
       "architecture": "lightgbm",
       "role": "challenger",
-      "onnx_path": "C:\\Users\\fredl\\PROJECTS\\bisa-ai\\masterclass-bnsp-ai-engineer\\portfolio-crystal-ai\\crystal-ml-engine\\artifacts\\models\\lightgbm.onnx",
+      "onnx_path": "lightgbm.onnx",
       "approve_threshold": 0.2,
       "reject_threshold": 0.38,
       "test_metrics": {
@@ -118,7 +118,7 @@
       "model_name": "PyTorch MLP Neural Network",
       "architecture": "mlp_deep_learning",
       "role": "champion",
-      "onnx_path": "C:\\Users\\fredl\\PROJECTS\\bisa-ai\\masterclass-bnsp-ai-engineer\\portfolio-crystal-ai\\crystal-ml-engine\\artifacts\\models\\mlp_deep_learning.onnx",
+      "onnx_path": "mlp_deep_learning.onnx",
       "approve_threshold": 0.24,
       "reject_threshold": 0.42,
       "test_metrics": {
