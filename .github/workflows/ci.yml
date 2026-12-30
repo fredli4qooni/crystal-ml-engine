@@ -14,7 +14,15 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
+          enable-cache: true
       - name: Pasang dependensi
         run: uv sync --frozen
+      - name: Siapkan dataset UCI dan split data
+        run: uv run python -m crystal_ml.data.dataset
+      - name: Latih 3 model, ekspor ONNX, dan benchmark
+        run: |
+          uv run python -m crystal_ml.pipeline.train
+          uv run python -m crystal_ml.pipeline.export_onnx
+          uv run python -m crystal_ml.pipeline.benchmark
       - name: Jalankan pytest
         run: uv run pytest -v
